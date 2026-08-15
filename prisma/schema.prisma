@@ -1,0 +1,158 @@
+// ALTO 予約管理
+//
+// 二重予約の防止をアプリ側のif文だけに任せない設計にしている。
+// 「空きを数えてから登録する」と書くと、同時に2件来たときに
+// 両方とも「空いている」と判定してしまう。
+// スロット単位の一意制約をDBに置き、重複は登録時点で必ず弾く。
+
+generator client {
+  provider = "prisma-client"
+  output   = "../lib/generated/prisma"
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+/// スタイリスト
+model Stylist {
+  id        Int      @id @default(autoincrement())
+  name      String   @db.VarChar(50)
+  nameEn    String   @db.VarChar(50)
+  role      String   @db.VarChar(50)
+  /// 表示順。小さいほど先に出す
+  sortOrder Int      @default(0)
+  active    Boolean  @default(true)
+  createdAt DateTime @default(now())
+
+  reservations Reservation[]
+  blocks       Block[]
+
+  @@map("stylists")
+}
+
+/// 施術メニュー
+model Menu {
+  id        Int      @id @default(autoincrement())
+  name      String   @db.VarChar(80)
+  /// 所要時間（分）。予約が占める枠の長さを決める
+  minutes   Int
+  /// 税込価格（円）
+  price     Int
+  category  String   @db.VarChar(30)
+  sortOrder Int      @default(0)
+  active    Boolean  @default(true)
+
+  reservations Reservation[]
+
+  @@map("menus")
+}
+
+enum ReservationStatus {
+  /// 受付済み（お客様が予約した直後）
+  BOOKED
+  /// 来店済み
+  VISITED
+  /// キャンセル
+  CANCELLED
+  /// 無断キャンセル
+  NO_SHOW
+}
+
+/// 予約
+model Reservation {
+  id        Int      @id @default(autoincrement())
+  /// お客様に伝える予約番号
+  code      String   @unique @db.VarChar(12)
+
+  stylistId Int
+  stylist   Stylist @relation(fields: [stylistId], references: [id])
+  menuId    Int
+  menu      Menu    @relation(fields: [menuId], references: [id])
+
+  /// 開始時刻（UTCで保存し、表示時にJSTへ変換する）
+  startAt   DateTime
+  /// 終了時刻。メニューの所要時間から算出して保存する。
+  /// 都度計算にすると、メニューの所要時間を変更したときに
+  /// 過去の予約の長さまで変わってしまうため。
+  endAt     DateTime
+
+  customerName  String  @db.VarChar(50)
+  customerKana  String? @db.VarChar(50)
+  customerTel   String  @db.VarChar(20)
+  customerEmail String? @db.VarChar(120)
+  note          String? @db.Text
+
+  status    ReservationStatus @default(BOOKED)
+  createdAt DateTime          @default(now())
+  updatedAt DateTime          @updatedAt
+
+  slots ReservationSlot[]
+
+  @@index([startAt])
+  @@index([stylistId, startAt])
+  @@map("reservations")
+}
+
+/// 予約が占める30分枠
+///
+/// 予約は1件でも、所要時間に応じて複数の枠を押さえる。
+/// 「スタイリスト×時刻」に一意制約を張ることで、
+/// 重なる予約はDBが必ず拒否する。
+model ReservationSlot {
+  id            Int      @id @default(autoincrement())
+  stylistId     Int
+  /// 枠の開始時刻（30分刻み）
+  slotAt        DateTime
+  reservationId Int
+  reservation   Reservation @relation(fields: [reservationId], references: [id], onDelete: Cascade)
+
+  @@unique([stylistId, slotAt])
+  @@index([slotAt])
+  @@map("reservation_slots")
+}
+
+/// 予約を受け付けない時間帯（休憩・研修・臨時休業など）
+model Block {
+  id        Int      @id @default(autoincrement())
+  stylistId Int?
+  stylist   Stylist? @relation(fields: [stylistId], references: [id])
+  startAt   DateTime
+  endAt     DateTime
+  reason    String   @db.VarChar(80)
+  createdAt DateTime @default(now())
+
+  @@index([startAt])
+  @@map("blocks")
+}
+
+/// 管理画面にログインするスタッフ
+model StaffUser {
+  id           Int      @id @default(autoincrement())
+  email        String   @unique @db.VarChar(120)
+  name         String   @db.VarChar(50)
+  /// bcryptハッシュ。平文は保存しない
+  passwordHash String   @db.VarChar(100)
+  createdAt    DateTime @default(now())
+
+  sessions Session[]
+
+  @@map("staff_users")
+}
+
+/// ログインセッション
+///
+/// Cookieにはこのトークンだけを入れ、権限の判定は毎回DBを見る。
+/// Cookieに役割や有効期限を持たせると、盗まれたときに
+/// サーバー側から無効にできなくなるため。
+model Session {
+  id        Int       @id @default(autoincrement())
+  token     String    @unique @db.VarChar(64)
+  userId    Int
+  user      StaffUser @relation(fields: [userId], references: [id], onDelete: Cascade)
+  expiresAt DateTime
+  createdAt DateTime  @default(now())
+
+  @@index([expiresAt])
+  @@map("sessions")
+}

@@ -1,0 +1,82 @@
+.header {
+  background: var(--ink);
+  color: #fff;
+}
+
+.headerInner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 62px;
+  flex-wrap: wrap;
+}
+
+.logo {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 1.18rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+}
+
+.dot {
+  color: var(--accent);
+  margin-left: -6px;
+}
+
+.logoSub {
+  font-size: 0.6rem;
+  letter-spacing: 0.18em;
+  color: #9aa0a8;
+}
+
+.nav {
+  display: flex;
+  gap: 20px;
+  font-size: 0.84rem;
+}
+
+.nav a {
+  padding: 4px 0;
+  border-bottom: 1px solid transparent;
+  color: #d8dbde;
+}
+
+.nav a:hover {
+  color: #fff;
+  border-bottom-color: var(--accent);
+}
+
+.main {
+  padding: 34px 0 60px;
+  min-height: 60vh;
+}
+
+.footer {
+  padding: 26px 0 30px;
+  background: #101216;
+  color: #8a9098;
+}
+
+.note {
+  font-size: 0.76rem;
+  line-height: 1.9;
+  max-width: 720px;
+}
+
+.copy {
+  margin-top: 14px;
+  font-size: 0.72rem;
+}
+
+@media (max-width: 600px) {
+  .headerInner {
+    padding-block: 10px;
+  }
+  .nav {
+    gap: 14px;
+    font-size: 0.78rem;
+  }
+}

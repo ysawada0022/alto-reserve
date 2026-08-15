@@ -1,0 +1,17 @@
+/node_modules
+/.next/
+/out/
+/build
+
+# 環境変数（DB接続情報を含む）
+.env*
+
+# Prismaが生成するクライアント（ビルド時に作り直す）
+/lib/generated/
+
+# Claude Code のローカル設定
+/.claude/
+
+.DS_Store
+Thumbs.db
+next-env.d.ts

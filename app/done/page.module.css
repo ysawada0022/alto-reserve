@@ -1,0 +1,95 @@
+.done {
+  max-width: 620px;
+  margin-inline: auto;
+  padding: 34px 26px 30px;
+  text-align: center;
+  background: var(--base);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+}
+
+.badge {
+  display: inline-block;
+  padding: 4px 16px;
+  border-radius: 999px;
+  background: var(--ok);
+  color: #fff;
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+
+.title {
+  margin-top: 14px;
+  font-size: clamp(1.4rem, 4vw, 1.86rem);
+}
+
+.lead {
+  margin-top: 12px;
+  font-size: 0.9rem;
+  line-height: 1.95;
+  color: var(--ink-2);
+}
+
+.codeBox {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  margin-top: 24px;
+  padding: 16px;
+  border: 1px dashed var(--line);
+  border-radius: var(--radius);
+  background: #fafafb;
+}
+
+.codeLabel {
+  font-size: 0.74rem;
+  color: var(--muted);
+}
+
+.code {
+  font-size: 1.5rem;
+  letter-spacing: 0.18em;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.codeNote {
+  font-size: 0.74rem;
+  color: var(--muted);
+}
+
+.detail {
+  display: grid;
+  gap: 10px;
+  margin: 24px 0 0;
+  text-align: left;
+}
+
+.detail > div {
+  display: grid;
+  grid-template-columns: 90px 1fr;
+  gap: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #f0f0f1;
+}
+
+.detail dt {
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.detail dd {
+  margin: 0;
+  font-size: 0.88rem;
+}
+
+.note {
+  margin-top: 18px;
+  font-size: 0.74rem;
+  color: var(--muted);
+}
+
+.actions {
+  margin-top: 20px;
+}

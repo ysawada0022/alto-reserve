@@ -1,0 +1,159 @@
+.head {
+  margin-bottom: 20px;
+}
+
+.back {
+  display: inline-block;
+  margin-bottom: 12px;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.back:hover {
+  color: var(--accent);
+}
+
+.title {
+  font-size: clamp(1.24rem, 3.2vw, 1.56rem);
+}
+
+.selected {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+  padding: 8px 14px;
+  background: var(--base);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  font-size: 0.86rem;
+}
+
+.selectedLabel {
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 0.68rem;
+}
+
+.pager {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.pagerBtn {
+  padding: 7px 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--base);
+  font-size: 0.8rem;
+  white-space: nowrap;
+}
+
+.pagerBtn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.pagerOff {
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+.pagerRange {
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+
+/* 狭い画面では表を横スクロールさせる。
+   ページ全体が横に動くと、縦読みの妨げになるため表の内側だけ動かす。 */
+.tableWrap {
+  overflow-x: auto;
+  background: var(--base);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+}
+
+.table {
+  width: 100%;
+  min-width: 620px;
+  border-collapse: collapse;
+  font-size: 0.86rem;
+}
+
+.timeHead,
+.dayHead {
+  padding: 11px 6px;
+  background: #fafafb;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.78rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.timeHead {
+  width: 74px;
+}
+
+.timeCell {
+  padding: 8px 6px;
+  border-bottom: 1px solid #f0f0f1;
+  background: #fafafb;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+
+.cell {
+  padding: 4px;
+  text-align: center;
+  border-bottom: 1px solid #f0f0f1;
+}
+
+.open {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 30px;
+  margin-inline: auto;
+  border-radius: var(--radius);
+  color: var(--accent);
+  font-weight: 700;
+  transition: background 0.15s ease;
+}
+
+.open:hover {
+  background: #fdeaec;
+}
+
+.full,
+.closed {
+  display: inline-block;
+  color: var(--muted);
+}
+
+.closed {
+  opacity: 0.45;
+}
+
+.empty {
+  padding: 40px 20px;
+  text-align: center;
+  background: var(--base);
+  border: 1px dashed var(--line);
+  border-radius: var(--radius-lg);
+  color: var(--ink-2);
+}
+
+.note {
+  margin-top: 16px;
+  font-size: 0.78rem;
+  line-height: 1.9;
+  color: var(--muted);
+}

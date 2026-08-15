@@ -1,0 +1,86 @@
+.head { margin-bottom: 20px; }
+.title { font-size: clamp(1.24rem, 3.2vw, 1.56rem); }
+.lead { margin-top: 8px; font-size: 0.86rem; color: var(--ink-2); }
+
+.form {
+  max-width: 520px;
+  padding: 20px;
+  background: var(--base);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+}
+
+.label { display: block; font-size: 0.84rem; font-weight: 700; margin-bottom: 7px; }
+.row { display: flex; gap: 10px; }
+
+.control {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 13px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: #fbfbfc;
+  font: inherit;
+  font-size: 0.96rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.alert {
+  max-width: 520px;
+  margin-top: 14px;
+  padding: 11px 15px;
+  border-radius: var(--radius);
+  background: #fdecee;
+  border: 1px solid #f2c3c9;
+  color: #92202f;
+  font-size: 0.86rem;
+}
+
+.result {
+  max-width: 520px;
+  margin-top: 18px;
+  padding: 22px 20px;
+  background: var(--base);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+}
+
+.status {
+  display: inline-block;
+  padding: 3px 13px;
+  border-radius: 999px;
+  background: var(--ok);
+  color: #fff;
+  font-size: 0.74rem;
+  font-weight: 700;
+}
+
+.status[data-status="CANCELLED"],
+.status[data-status="NO_SHOW"] { background: var(--muted); }
+.status[data-status="VISITED"] { background: var(--ink-2); }
+
+.when { margin-top: 12px; font-size: 1.28rem; font-weight: 700; }
+.until { margin-left: 8px; font-size: 0.8rem; font-weight: 400; color: var(--ink-2); }
+
+.detail { display: grid; gap: 9px; margin: 18px 0 0; }
+.detail > div {
+  display: grid;
+  grid-template-columns: 84px 1fr;
+  gap: 12px;
+  padding-bottom: 9px;
+  border-bottom: 1px solid #f0f0f1;
+}
+.detail dt { font-size: 0.78rem; color: var(--muted); }
+.detail dd { margin: 0; font-size: 0.88rem; }
+.code { letter-spacing: 0.14em; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+
+.note { margin-top: 16px; font-size: 0.76rem; line-height: 1.85; color: var(--muted); }
+
+.backLink { margin-top: 24px; font-size: 0.84rem; }
+.backLink a { color: var(--accent); text-decoration: underline; }
+
+@media (max-width: 600px) {
+  .row { flex-direction: column; }
+}
